@@ -16,8 +16,3 @@
 * **Бекенд:** Python, Flask
 * **Тестування API:** Postman / Thunder Client
 
-## Запуск бекенду
-
-1. Встановіть залежності:
-   ```bash
-   pip install -r requirements.txt
