@@ -58,7 +58,7 @@ class ArtistDAO:
         artist = self.get_by_id(artist_id)
         if not artist:
             return None
-        return artist.extra_albums
+        return artist.albums
 
     def call_insert_artist_param(self, name, bio):
         try:

@@ -21,9 +21,8 @@ class Artist(db.Model):
         backref=db.backref('artists', lazy=True)
     )
 
-    extra_albums = db.relationship(
-        'ExtraAlbum',
-        primaryjoin='Artist.artist_id == foreign(ExtraAlbum.artist_id_ref)',
+    albums = db.relationship(
+        'Album',
         backref='artist',
         lazy=True
     )
@@ -33,6 +32,24 @@ class Artist(db.Model):
             "artist_id": self.artist_id,
             "name": self.name,
             "bio": self.bio
+        }
+
+
+class Album(db.Model):
+    __tablename__ = 'albums'
+    album_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    title = db.Column(db.String(100), nullable=False)
+    release_date = db.Column(db.Date)
+    artist_id = db.Column(db.Integer, db.ForeignKey('artists.artist_id'), nullable=False)
+    label_id = db.Column(db.Integer, nullable=False)
+
+    def to_dto(self):
+        return {
+            "album_id": self.album_id,
+            "title": self.title,
+            "release_date": str(self.release_date) if self.release_date else None,
+            "artist_id": self.artist_id,
+            "label_id": self.label_id
         }
 
 
@@ -47,18 +64,4 @@ class Song(db.Model):
             "song_id": self.song_id,
             "title": self.title,
             "duration_sec": self.duration_sec
-        }
-
-
-class ExtraAlbum(db.Model):
-    __tablename__ = 'extra_albums'
-    album_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    title = db.Column(db.String(150), nullable=False)
-    artist_id_ref = db.Column(db.Integer, nullable=False)
-
-    def to_dto(self):
-        return {
-            "album_id": self.album_id,
-            "title": self.title,
-            "artist_id_ref": self.artist_id_ref
         }
